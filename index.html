@@ -1,0 +1,837 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+
+<title>Quran Discipline — يوسف</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    margin:0;
+    background:#080b14;
+    color:#f5f7ff;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+.container{
+    width:min(760px,100%);
+    margin:auto;
+    padding:20px 15px 45px;
+}
+
+header{
+    padding:10px 3px 20px;
+}
+
+h1{
+    margin:0;
+    font-size:28px;
+}
+
+.subtitle{
+    color:#8f99ae;
+    margin-top:6px;
+    font-size:14px;
+}
+
+.card{
+    background:#111725;
+    border:1px solid #202a3e;
+    border-radius:22px;
+    padding:18px;
+    margin-bottom:14px;
+}
+
+.hero{
+    background:linear-gradient(135deg,#191344,#102b30);
+}
+
+.row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.label{
+    color:#8994aa;
+    font-size:13px;
+}
+
+.dayTitle{
+    font-size:24px;
+    font-weight:800;
+    margin:5px 0;
+}
+
+.bigNumber{
+    font-size:42px;
+    font-weight:900;
+}
+
+.progress{
+    width:100%;
+    height:11px;
+    background:#242d40;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progressBar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#7657ff,#28d69b);
+    transition:.4s;
+}
+
+button{
+    border:none;
+    color:white;
+    background:#202b40;
+    padding:12px 15px;
+    border-radius:14px;
+    font-weight:800;
+    font-size:14px;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+.primary{
+    background:#7657ff;
+}
+
+.green{
+    background:#24c995;
+    color:#06150f;
+}
+
+.danger{
+    background:#e94e70;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.stat{
+    text-align:center;
+    background:#111725;
+    border:1px solid #202a3e;
+    border-radius:18px;
+    padding:15px 8px;
+}
+
+.statNumber{
+    display:block;
+    font-size:23px;
+    font-weight:900;
+}
+
+.statLabel{
+    color:#8994aa;
+    font-size:12px;
+}
+
+.timer{
+    text-align:center;
+}
+
+.timerTitle{
+    color:#8994aa;
+}
+
+.timerDisplay{
+    font-size:58px;
+    font-weight:900;
+    margin:5px 0 15px;
+    font-variant-numeric:tabular-nums;
+}
+
+.timerButtons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.planDay{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#182135;
+    border:1px solid transparent;
+    padding:13px;
+    margin-top:8px;
+    border-radius:16px;
+    cursor:pointer;
+}
+
+.planDay.active{
+    border-color:#7657ff;
+}
+
+.planDay.completed{
+    border-color:#238e69;
+}
+
+.dayNumber{
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:#27324a;
+    font-weight:900;
+}
+
+.dayInfo{
+    flex:1;
+}
+
+.dayInfo b{
+    display:block;
+}
+
+.small{
+    color:#8994aa;
+    font-size:12px;
+}
+
+.check{
+    width:30px;
+    height:30px;
+    padding:0;
+}
+
+.completed .check{
+    background:#24c995;
+    color:#06150f;
+}
+
+.note{
+    color:#8f99ae;
+    font-size:13px;
+    line-height:1.8;
+}
+
+details summary{
+    cursor:pointer;
+    font-weight:800;
+}
+
+.tip{
+    background:#182135;
+    border-radius:15px;
+    padding:12px;
+    margin-top:10px;
+}
+
+@media(max-width:500px){
+
+    .container{
+        padding:15px 11px 35px;
+    }
+
+    h1{
+        font-size:23px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stat:last-child{
+        grid-column:1/-1;
+    }
+
+    .timerDisplay{
+        font-size:50px;
+    }
+
+    button{
+        padding:11px 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>📖 Quran Discipline</h1>
+    <div class="subtitle">
+        سورة يوسف • 111 آية • خطة 20 يوم
+    </div>
+</header>
+
+<!-- TODAY -->
+<div class="card hero">
+
+    <div class="row">
+
+        <div>
+            <div class="label">المهمة الحالية</div>
+            <div class="dayTitle" id="todayTitle">
+                اليوم 1
+            </div>
+            <div class="label" id="todayRange">
+                الآيات 1 → 6
+            </div>
+        </div>
+
+        <div class="bigNumber" id="todayCount">
+            6
+        </div>
+
+    </div>
+
+    <div class="progress">
+        <div class="progressBar" id="progressBar"></div>
+    </div>
+
+    <div class="row">
+        <span class="small" id="progressText">
+            0 / 111 آية
+        </span>
+
+        <button class="green" onclick="completeDay()">
+            ✅ كملت اليوم
+        </button>
+    </div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <span class="statNumber" id="streak">0 🔥</span>
+        <span class="statLabel">Streak</span>
+    </div>
+
+    <div class="stat">
+        <span class="statNumber" id="daysDone">0/20</span>
+        <span class="statLabel">الأيام</span>
+    </div>
+
+    <div class="stat">
+        <span class="statNumber" id="remaining">111</span>
+        <span class="statLabel">آيات باقية</span>
+    </div>
+
+</div>
+
+<br>
+
+<!-- TIMER -->
+
+<div class="card timer">
+
+    <div class="timerTitle">
+        ⏱️ جلسة الحفظ والتركيز
+    </div>
+
+    <div class="timerDisplay" id="timer">
+        25:00
+    </div>
+
+    <div class="timerButtons">
+
+        <button class="primary" onclick="startTimer()">
+            ▶ بدأ
+        </button>
+
+        <button onclick="pauseTimer()">
+            ⏸ وقف
+        </button>
+
+        <button onclick="setTimer(15)">
+            15 دقيقة
+        </button>
+
+        <button onclick="setTimer(25)">
+            25 دقيقة
+        </button>
+
+        <button onclick="setTimer(45)">
+            45 دقيقة
+        </button>
+
+    </div>
+
+    <p class="note">
+        📵 حط الهاتف بعيد، حل المصحف، وركز غير فالمقطع ديال اليوم.
+    </p>
+
+</div>
+
+<!-- PLAN -->
+
+<div class="card">
+
+    <div class="row">
+        <h2 style="margin:0">📅 خطة الحفظ</h2>
+
+        <button onclick="resetProgress()" class="danger">
+            تصفير
+        </button>
+    </div>
+
+    <div id="plan"></div>
+
+</div>
+
+<!-- METHOD -->
+
+<div class="card">
+
+<details>
+
+<summary>
+🧠 طريقة الحفظ
+</summary>
+
+<div class="tip">
+<b>1️⃣ الاستماع</b><br>
+سمع المقطع 3 مرات.
+</div>
+
+<div class="tip">
+<b>2️⃣ الآية</b><br>
+قرا الآية 5 مرات، ومن بعد حاول تقولها بلا ما تشوف 5 مرات.
+</div>
+
+<div class="tip">
+<b>3️⃣ الربط</b><br>
+جمع الآيات تدريجياً: 1 + 2، ثم 1 + 2 + 3...
+</div>
+
+<div class="tip">
+<b>4️⃣ التسميع</b><br>
+فالأخير سمّع المقطع كامل بلا مصحف.
+</div>
+
+<div class="tip">
+<b>5️⃣ المراجعة</b><br>
+راجع مقطع البارح قبل ما تبدأ مقطع اليوم.
+</div>
+
+</details>
+
+</div>
+
+<!-- MOTIVATION -->
+
+<div class="card">
+
+<h3>🔥 قانون الانضباط</h3>
+
+<p class="note">
+ماشي ضروري تحفظ بزاف كل نهار.
+المهم هو <b>ما تقطعش السلسلة</b>.
+</p>
+
+<p class="note">
+حتى إلا كنت عيان، دير على الأقل 10 دقايق مراجعة.
+الهدف هو الاستمرارية.
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   PLAN
+========================= */
+
+const plan = [
+
+[1,6],
+[7,12],
+[13,18],
+[19,24],
+[25,30],
+[31,36],
+[37,42],
+[43,48],
+[49,54],
+[55,60],
+[61,66],
+[67,72],
+[73,78],
+[79,84],
+[85,90],
+[91,96],
+[97,102],
+[103,107],
+[108,111],
+[1,111]
+
+];
+
+
+/* =========================
+   SAVE STATE
+========================= */
+
+let state = JSON.parse(
+    localStorage.getItem("quranDiscipline")
+) || {
+
+    currentDay:0,
+    completed:[],
+    streak:0,
+    lastDate:""
+
+};
+
+
+/* =========================
+   UPDATE
+========================= */
+
+function update(){
+
+    const day = Math.min(state.currentDay,19);
+
+    const range = plan[day];
+
+    document.getElementById("todayTitle").textContent =
+        day === 19
+        ? "المراجعة النهائية"
+        : "اليوم " + (day+1);
+
+    document.getElementById("todayRange").textContent =
+        day === 19
+        ? "مراجعة سورة يوسف كاملة"
+        : `الآيات ${range[0]} → ${range[1]}`;
+
+    document.getElementById("todayCount").textContent =
+        day === 19
+        ? "111"
+        : range[1]-range[0]+1;
+
+
+    let verses = 0;
+
+    for(let i=0;i<state.completed.length;i++){
+
+        const d = state.completed[i];
+
+        if(d < 19){
+
+            verses +=
+                plan[d][1]-plan[d][0]+1;
+
+        }
+
+    }
+
+
+    if(state.completed.includes(19)){
+        verses = 111;
+    }
+
+
+    document.getElementById("progressText").textContent =
+        `${verses} / 111 آية`;
+
+    document.getElementById("progressBar").style.width =
+        (verses/111*100) + "%";
+
+    document.getElementById("remaining").textContent =
+        Math.max(0,111-verses);
+
+    document.getElementById("daysDone").textContent =
+        `${state.completed.length}/20`;
+
+    document.getElementById("streak").textContent =
+        `${state.streak} 🔥`;
+
+
+    renderPlan();
+
+}
+
+
+/* =========================
+   PLAN UI
+========================= */
+
+function renderPlan(){
+
+    const container =
+        document.getElementById("plan");
+
+    container.innerHTML="";
+
+    plan.forEach((range,index)=>{
+
+        const completed =
+            state.completed.includes(index);
+
+        const active =
+            state.currentDay === index;
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "planDay " +
+            (completed ? "completed " : "") +
+            (active ? "active" : "");
+
+
+        const amount =
+            index===19
+            ? 111
+            : range[1]-range[0]+1;
+
+
+        div.innerHTML = `
+
+            <div class="dayNumber">
+                ${index+1}
+            </div>
+
+            <div class="dayInfo">
+
+                <b>
+                    ${
+                        index===19
+                        ? "🔄 مراجعة السورة كاملة"
+                        : `الآيات ${range[0]} → ${range[1]}`
+                    }
+                </b>
+
+                <span class="small">
+                    ${amount} آيات
+                </span>
+
+            </div>
+
+            <button class="check">
+                ${completed ? "✓" : "○"}
+            </button>
+
+        `;
+
+
+        div.onclick = ()=>{
+
+            state.currentDay = index;
+
+            save();
+
+            update();
+
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+
+        };
+
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* =========================
+   COMPLETE DAY
+========================= */
+
+function completeDay(){
+
+    if(!state.completed.includes(state.currentDay)){
+
+        state.completed.push(
+            state.currentDay
+        );
+
+    }
+
+
+    const today =
+        new Date().toDateString();
+
+
+    if(state.lastDate !== today){
+
+        state.streak++;
+
+        state.lastDate = today;
+
+    }
+
+
+    if(state.currentDay < 19){
+
+        state.currentDay++;
+
+    }
+
+
+    save();
+
+    update();
+
+}
+
+
+/* =========================
+   LOCAL STORAGE
+========================= */
+
+function save(){
+
+    localStorage.setItem(
+        "quranDiscipline",
+        JSON.stringify(state)
+    );
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+function resetProgress(){
+
+    const yes =
+        confirm(
+            "واش متأكد بغيتي تمسح التقدم كامل؟"
+        );
+
+    if(!yes)return;
+
+    state = {
+
+        currentDay:0,
+        completed:[],
+        streak:0,
+        lastDate:""
+
+    };
+
+    save();
+
+    update();
+
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+let seconds = 25*60;
+
+let timerInterval = null;
+
+
+function showTimer(){
+
+    const minutes =
+        Math.floor(seconds/60);
+
+    const secs =
+        seconds%60;
+
+    document.getElementById("timer")
+        .textContent =
+        String(minutes).padStart(2,"0")
+        + ":" +
+        String(secs).padStart(2,"0");
+
+}
+
+
+function startTimer(){
+
+    if(timerInterval)return;
+
+    timerInterval =
+        setInterval(()=>{
+
+            if(seconds <= 0){
+
+                clearInterval(timerInterval);
+
+                timerInterval=null;
+
+                alert(
+                    "🎉 سالات جلسة التركيز! دابا دير التسميع."
+                );
+
+                return;
+
+            }
+
+            seconds--;
+
+            showTimer();
+
+        },1000);
+
+}
+
+
+function pauseTimer(){
+
+    clearInterval(timerInterval);
+
+    timerInterval=null;
+
+}
+
+
+function setTimer(minutes){
+
+    pauseTimer();
+
+    seconds =
+        minutes*60;
+
+    showTimer();
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+update();
+
+showTimer();
+
+</script>
+
+</body>
+</html>
+```
